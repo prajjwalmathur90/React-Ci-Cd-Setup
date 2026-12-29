@@ -36,3 +36,9 @@ jobs:
 
         - name: "Run Build"
           run: npm run build
+
+        - name: "Upload the production-ready build files"
+          uses: actions/upload-artifact@v7
+          with:
+            name: build
+            path: dist
