@@ -1,7 +1,23 @@
 pipeline {
     agent any
+    options {
+        skipDefaultCheckout(true)
+    }
 
     stages {
+
+        stage("Clean up code") {
+            steps {
+                cleanWs()
+            }
+        }
+
+        stage("Checking without SCM") {
+            steps {
+                checkout scm
+            }
+        }
+
         stage('Build') {
             agent {
                 docker {
