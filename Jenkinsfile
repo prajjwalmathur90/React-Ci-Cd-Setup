@@ -5,7 +5,8 @@ pipeline {
         stage('Build') {
             agent {
                 docker {
-                    image 'node:18-alpine'
+                    image 'node:26-alpine'
+                    args '-u root'
                     reuseNode true
                 }
             }
